@@ -38,8 +38,6 @@ function analyzeTemperatures(temperatures) {
     return `There were ${stats.coldDays} cold days, ${stats.mildDays} mild days, and ${stats.warmDays} warm days.`;
 }
 
-
-
 const temperatures = [2, 7, 15, 22, 18, 3, 25];
 
 console.log(analyzeTemperatures(temperatures));
@@ -60,8 +58,41 @@ console.log(analyzeTemperatures(temperatures));
     Write a function that returns a sentence describing each lectureroom in natural language.
 */
 
+const lectureRooms = [
+  {
+    name: "Auditorium A",
+    students: 120,
+    hasProjector: true,
+    hasAirConditioning: true,
+    floor: 1
+  },
+  {
+    name: "Room A3 027",
+    students: 45,
+    hasProjector: false,
+    hasAirConditioning: true,
+    floor: 2
+  },
+  {
+    name: "Lab A3 122",
+    students: 68,
+    hasProjector: true,
+    hasAirConditioning: false,
+    floor: 0
+  }
+];
 
+function describeLectureRooms(rooms) {
+  return rooms.map(room => {
+    const projectorText = room.hasProjector ? "has a projector" : "does not have a projector";
+    const acText = room.hasAirConditioning ? "has air conditioning" : "does not have air conditioning";
 
+    return `The lectureroom "${room.name}" is located on floor ${room.floor}. It can hold ${room.students} students, ${projectorText}, and ${acText}.`;
+  });
+}
+
+const descriptions = describeLectureRooms(lectureRooms);
+descriptions.forEach(description => console.log(description));
 
 
 /*
