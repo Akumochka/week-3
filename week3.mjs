@@ -38,6 +38,8 @@ function analyzeTemperatures(temperatures) {
     return `There were ${stats.coldDays} cold days, ${stats.mildDays} mild days, and ${stats.warmDays} warm days.`;
 }
 
+
+
 const temperatures = [2, 7, 15, 22, 18, 3, 25];
 
 console.log(analyzeTemperatures(temperatures));
